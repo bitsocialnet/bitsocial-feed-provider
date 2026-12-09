@@ -10,6 +10,27 @@ set out in [bitsocial-algorithms](https://github.com/bitsocialnet/bitsocial-algo
 `DECISION.md`. The interface this code serves is `experiments/feed-skeleton-v0.md` in that
 repository. Where the two disagree, the documents win and this code is the bug.
 
+## Why it is this small
+
+The long-term goal is feed algorithms as strong as Reddit's, Instagram's or TikTok's, including
+personalized ones and ones designed to be engaging. This provider is not that ranker. It is the
+foundation underneath: a working implementation of the contract, a provider a client can swap out,
+and a client in Seedit that loads and checks every post itself. Stronger providers, this one's
+successors or anyone else's, are meant to replace its scoring without changing the contract.
+
+A provider only orders references. The client loads every post through its own RPC or P2P path,
+checks that the community accepted it, and applies the user's own blocks after the provider's order,
+so a provider cannot insert posts or override what the user chose to block. The provider is also
+separate from the node RPC: Forge can run one next to Forge RPC as the default for its users, and a
+user can still pair any node with any provider, or turn the provider off and read `hot` or `new`.
+
+Personalized ranking will be a trade the user chooses: a provider may offer a better, more engaging
+feed in exchange for usage data such as engagement and analytics, used to train and personalize it.
+The user opts in knowingly, with one provider at a time, and can undo it. This provider collects
+none of that. Requests carry no viewer context, and its database holds only vote counts sampled from
+the indexer. Like most HTTP servers, it writes a request log to standard output, which includes
+client IP addresses.
+
 ## What it does
 
 It reads top-level posts from a [bitsocial-indexer](https://github.com/bitsocialnet/bitsocial-indexer)
