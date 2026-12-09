@@ -5,6 +5,7 @@
   "description": "Reference Bitsocial feed provider: ranks indexer candidates and serves feed skeletons",
   "license": "GPL-3.0-or-later",
   "type": "module",
+  "packageManager": "yarn@4.17.1",
   "engines": {
     "node": ">=22.19.0"
   },
@@ -16,13 +17,13 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "better-sqlite3": "^12.11.1",
-    "fastify": "^5.12.7"
+    "better-sqlite3": "12.11.1",
+    "fastify": "5.12.8"
   },
   "devDependencies": {
-    "@types/better-sqlite3": "^7.6.13",
-    "@types/node": "^26.1.0",
-    "tsx": "^4.23.0",
-    "typescript": "^7.0.2"
+    "@types/better-sqlite3": "7.6.13",
+    "@types/node": "26.6.11",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
   }
 }

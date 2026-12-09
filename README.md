@@ -51,11 +51,11 @@ hours of samples exist; older posts rank by votes and age alone in the meantime.
 
 ## Run it
 
-Node 22.19 or later.
+Node 22.19 or later, with Corepack for Yarn.
 
 ```sh
-npm install
-npm run dev
+corepack yarn install
+yarn dev
 ```
 
 It listens on `http://127.0.0.1:4310` and by default reads Seedit's public archive at
@@ -71,8 +71,8 @@ Configuration is through environment variables; see `.env.example`.
 ## Tests
 
 ```sh
-npm test
-npm run typecheck
+yarn test
+yarn typecheck
 ```
 
 ## License
